@@ -1,31 +1,63 @@
-# ​ Credit Risk Prediction System  
+# 💳 Credit-Risk-Prediction-System
 
-![python-shield](https://forthebadge.com/images/badges/made-with-python.svg)  
-![jupyter-shield](https://img.shields.io/badge/Made%20with-Jupyter-orange?logo=jupyter)  
-![ml-shield](https://img.shields.io/badge/Machine%20Learning-Credit%20Risk-blue)  
-
-## ​ Overview  
-The **Credit Risk Prediction System** is a machine learning project that predicts the likelihood of loan defaults and quantifies potential financial risks. It implements a complete **credit risk modeling pipeline** in compliance with Basel II standards, including:  
-
-- **Probability of Default (PD)** estimation using Logistic Regression  
-- **Loss Given Default (LGD)** estimation with Logistic + Linear Regression  
-- **Exposure at Default (EAD)** using Linear Regression  
-- **Expected Loss (EL)** calculation for overall risk quantification  
-- **Scorecard generation** for practical business interpretation  
-- **Population Stability Index (PSI)** for monitoring model stability on new data  
-
-This project was built using **Python, Scikit-learn, Pandas, NumPy, and Jupyter Notebooks**, with datasets from **Lending Club (~800K loans, 2007–2015)**.  
+A machine learning project to predict the likelihood of loan default based on borrower information.  
+This system helps financial institutions assess credit risk more effectively.
 
 ---
 
-## ​ Project Pipeline  
+## 📂 Project Structure
 
-```mermaid
-flowchart TD
-    A[Data Collection (Lending Club Dataset)] --> B[Preprocessing & Feature Engineering]
-    B --> C[Probability of Default (Logistic Regression)]
-    C --> D[Scorecard Generation]
-    B --> E[Loss Given Default (Logistic + Linear Regression)]
-    B --> F[Exposure at Default (Linear Regression)]
-    C & E & F --> G[Expected Loss Calculation]
-    G --> H[Model Validation (ROC/AUC, PSI, Cutoffs)]
+Credit-Risk-Prediction-System/
+│── data/           # Dataset (raw and processed)
+│── notebooks/      # Jupyter notebooks for EDA & experiments
+│── src/            # Source code (models, preprocessing, configs)
+│── models/         # Saved trained models
+│── results/        # Evaluation results, plots, metrics
+│── README.md       # Project documentation in markdown
+
+---
+
+## 🚀 Usage
+
+1. **Open Notebooks**  
+   Explore the dataset, preprocessing steps, and model training inside the `notebooks/` folder.  
+
+2. **Modify Configurations**  
+   Update parameters in `src/config.py` to experiment with different models and hyperparameters.  
+
+3. **Training**  
+   Run the training scripts in `src/` to build models. Saved models will appear in the `models/` directory.  
+
+4. **Evaluation**  
+   Results and metrics will be stored in the `results/` folder.  
+
+---
+
+## 📊 Results
+
+- **Best-performing model:** *(Fill in once tested, e.g., XGBoost with 0.89 ROC-AUC)*  
+- **Key Insights:**  
+  - Borrowers with **high Debt-to-Income (DTI) ratio** are more likely to default.  
+  - **Low credit score** significantly increases default risk.  
+  - **Longer loan terms** show higher probability of default.  
+
+---
+
+## 📌 Future Work
+
+- Deploy the model with **Streamlit** or **Flask** for real-time predictions.  
+- Experiment with **deep learning models** (RNNs/transformers for tabular data).  
+- Improve interpretability using **SHAP** and **LIME**.  
+
+---
+
+## ⚙️ Requirements
+
+- Python 3.8+
+- Jupyter Notebook
+- pandas, numpy, scikit-learn, matplotlib, seaborn
+- xgboost / lightgbm
+
+Install dependencies:
+```bash
+pip install -r requirements.txt
